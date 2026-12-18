@@ -643,6 +643,105 @@ public:
 
 	}
 
+	void save(ofstream& out) {
+		for (int r = 0; r < rows; r++) {
+			for (int c = 0; c < cols;c++) {
+				out << grid[r][c];
+
+			}
+			out << endl;
+		}
+
+
+		out << objects.size() << endl;
+		for (int i = 0; i < objects.size(); i++) {
+			out << objects[i].getRow() << " " << objects[i].getCol() << " " << objects[i].isTreasure() << " " << objects[i].getvalue() << " " << objects[i].isObtained() << endl;
+			out << objects[i].getName() << endl;
+
+		}
+		out << doors.size() << endl;
+		for (int i = 0; i < doors.size(); i++) {
+			out << doors[i].row << " " << doors[i].col << " " << doors[i].index << " " << doors[i].open << endl;
+		}
+
+
+		out << levers.size() << endl;
+		for (int i = 0; i < levers.size(); i++) {
+			out << levers[i].row << " " << levers[i].col << " " << levers[i].index << " " << levers[i].unlocked << endl;
+		}
+
+		out << breaktheWall.size() << endl;
+		for (int i = 0; i < breaktheWall.size(); i++) {
+			out << breaktheWall[i].row << " " << breaktheWall[i].col << " " << breaktheWall[i].durability << " " << breaktheWall[i].broken << endl;
+		}
+	}
+
+	void load(ifstream& in) {
+
+		for (int r = 0;r < rows; r++) {
+			string line;
+			in >> line;
+			for (int c = 0; c < cols; c++) {
+				grid[r][c] = line[c];
+			}
+		}
+
+
+		int count;
+
+		objects.clear();
+		in >> count;
+
+		for (int i = 0; i < count;i++) {
+			int r;
+			int c;
+			int value;
+			bool treasure;
+			bool obtained;
+			string name;
+
+			in >> r >> c >> treasure >> value >> obtained;
+
+			string leftover;
+			getline(in, leftover);
+			getline(in, name);
+
+			Object obj(r, c, name, treasure, value);
+			if (obtained) {
+				obj.obtain();
+
+			}
+			objects.push_back(obj);
+		}
+
+		doors.clear();
+		in >> count;
+		for (int i = 0; i < count; i++) {
+			Door d;
+			in >> d.row >> d.col >> d.index >> d.open;
+			doors.push_back(d);
+		}
+
+		levers.clear();
+		in >> count;
+		for (int i = 0; i < count; i++) {
+			Lever l;
+			in >> l.row >> l.col >> l.index >> l.unlocked;
+			levers.push_back(l);
+		}
+
+		breaktheWall.clear();
+		in >> count;
+		for (int i = 0; i < count; i++) {
+			BreakableWall w;
+			in >> w.row >> w.col >> w.durability >> w.broken;
+			breaktheWall.push_back(w);
+		}
+	}
+
+
+
+
 };
 
 
@@ -783,7 +882,13 @@ public:
 		cameraRange++;
 	}
 
+	void save(ofstream& out) {
+		out << r << " " << c << " " << oxygen << " " <<  oxygenCapacity << " " << strength << " " << cameraRange << " " << totalcash << endl;
+	}
 
+	void load(ifstream& in) {
+		in >> r >> c >> oxygen >> oxygenCapacity >> strength >> cameraRange >> totalcash;
+	}
 };
 
 
